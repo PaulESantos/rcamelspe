@@ -142,20 +142,20 @@ Missing individual files fall back to the master when it is available.
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Load timeseries for a specific station</span></span></span>
 <span class="r-in"><span><span class="va">ts_station</span> <span class="op">&lt;-</span> <span class="fu">load_pe_timeseries</span><span class="op">(</span>gauge_ids <span class="op">=</span> <span class="st">"PE_110139"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">ts_station</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         date  gauge_id  prec prec_var flow_obs flow_sim   pet  tmin tmean</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2000-01-01 PE_110139 5.758    1.290       NA    1.104 2.402 3.856 8.924</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2000-01-02 PE_110139 3.417    1.512       NA    1.174 2.482 4.149 8.883</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2000-01-03 PE_110139 5.581    2.679       NA    1.189 2.647 2.964 8.564</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2000-01-04 PE_110139 5.377    3.625       NA    1.210 2.927 3.351 8.839</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2000-01-05 PE_110139 3.782    1.403       NA    1.213 2.297 3.484 7.710</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 2000-01-06 PE_110139 7.771    2.605       NA    1.244 2.222 2.464 6.655</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         date  gauge_id  prec prec_var flow_obs flow_sim   pet  tmin  tmean</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 1981-01-01 PE_110139 0.265    0.011       NA    1.187 3.738 1.990  8.846</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 1981-01-02 PE_110139 1.278    0.200       NA    1.089 3.522 3.623  9.562</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 1981-01-03 PE_110139 3.587    0.628       NA    1.020 2.811 4.724  9.556</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 1981-01-04 PE_110139 9.783    1.281       NA    1.132 2.895 5.903 10.837</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 1981-01-05 PE_110139 2.322    0.107       NA    1.218 2.845 4.981  9.571</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 1981-01-06 PE_110139 0.989    0.362       NA    1.271 2.573 3.683  8.743</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     tmax   srad  vprp</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 13.993 19.608 7.317</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 13.617 17.539 6.768</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 14.164 19.482 6.235</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 14.327 13.932 7.138</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 11.936 11.778 6.425</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6 10.845 14.172 5.711</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 15.702 25.573 5.567</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 15.501 23.722 5.686</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 14.389 18.989 7.137</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 15.772 17.982 7.841</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 14.161 17.006 7.012</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 13.804 15.851 7.179</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Load only precipitation and observed streamflow with date range filter</span></span></span>
 <span class="r-in"><span><span class="va">ts_sub</span> <span class="op">&lt;-</span> <span class="fu">load_pe_timeseries</span><span class="op">(</span></span></span>

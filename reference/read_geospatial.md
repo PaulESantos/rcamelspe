@@ -27,18 +27,30 @@ An `sf` spatial object.
 ``` r
 catchments <- read_geospatial(type = "catchments")
 head(catchments)
-#> Simple feature collection with 2 features and 10 fields
-#> Geometry type: POLYGON
+#> Simple feature collection with 6 features and 10 fields
+#> Geometry type: MULTIPOLYGON
 #> Dimension:     XY
-#> Bounding box:  xmin: -76.85792 ymin: -11.76708 xmax: -76.37125 ymax: -10.76458
+#> Bounding box:  xmin: -80.48125 ymin: -17.21625 xmax: -68.56208 ymax: -3.97625
 #> Geodetic CRS:  WGS 84
-#>    gauge_id             name       name_cat      area perimeter is_nested
-#> 1 PE_110139            Picoy  Cuenca Huaura  360.5843   98.0372      TRUE
-#> 2 PE_111151 Puente Magdalena Cuenca Chillón 1263.8044  217.0139      TRUE
-#>   downstream_gauge_id upstream_gauge_id nested_group_id nested_group_size
-#> 1         PE_4724966C              NONE     PE_4724966C                 2
-#> 2           PE_212500       PE_47E9F488       PE_212500                 4
-#>                             geom
-#> 1 POLYGON ((-76.73042 -10.833...
-#> 2 POLYGON ((-76.82125 -11.649...
+#>         gauge_id       name                             name_cat       area
+#> 1      PE_212500  Agua Azul                       Cuenca Chillón  1962.2939
+#> 2    PE_47E0D438     Alamor                         Cuenca Chira  1187.5657
+#> 3 PE_30455012121 Amaru Mayu Intercuenca Medio Bajo Madre de Dios 90693.0568
+#> 4      PE_117059   Ancoaque                         Cuenca Mauri   358.4666
+#> 5      PE_212700  Antapucro                         Cuenca Lurín   950.3986
+#> 6    PE_47A00F5E  Antioquia                         Cuenca Lurín   804.6763
+#>    perimeter is_nested downstream_gauge_id upstream_gauge_id nested_group_id
+#> 1  283.75668      TRUE                NONE         PE_111151       PE_212500
+#> 2  230.04153      TRUE         PE_47E09732              NONE     PE_47E0B1DE
+#> 3 1958.79641      TRUE                NONE        PE_1113355  PE_30455012121
+#> 4   98.68844      TRUE           PE_117060              NONE       PE_117060
+#> 5  163.70873      TRUE                NONE       PE_47A00F5E       PE_212700
+#> 6  148.86928      TRUE           PE_212700              NONE       PE_212700
+#>   nested_group_size                           geom
+#> 1                 4 MULTIPOLYGON (((-76.97292 -...
+#> 2                 6 MULTIPOLYGON (((-80.38875 -...
+#> 3                 2 MULTIPOLYGON (((-69.23042 -...
+#> 4                 2 MULTIPOLYGON (((-69.92042 -...
+#> 5                 2 MULTIPOLYGON (((-76.60042 -...
+#> 6                 2 MULTIPOLYGON (((-76.54542 -...
 ```

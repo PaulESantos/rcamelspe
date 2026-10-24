@@ -44,7 +44,8 @@ directory.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 download_camels_pe(path = tempdir(), unzip = FALSE)
-} # }
+#> Downloading CAMELS-PE dataset from Zenodo...
+# }
 ```

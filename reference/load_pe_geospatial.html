@@ -84,20 +84,45 @@ station attributes.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Load all catchment boundaries</span></span></span>
 <span class="r-in"><span><span class="va">catchments</span> <span class="op">&lt;-</span> <span class="fu">load_pe_geospatial</span><span class="op">(</span>type <span class="op">=</span> <span class="st">"catchments"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">catchments</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Simple feature collection with 2 features and 10 fields</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Geometry type: POLYGON</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Simple feature collection with 136 features and 10 fields</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Geometry type: MULTIPOLYGON</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Dimension:     XY</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Bounding box:  xmin: -76.85792 ymin: -11.76708 xmax: -76.37125 ymax: -10.76458</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Bounding box:  xmin: -81.03042 ymin: -17.99042 xmax: -68.56208 ymax: 0.7970833</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Geodetic CRS:  WGS 84</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    gauge_id             name       name_cat      area perimeter is_nested</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 PE_110139            Picoy  Cuenca Huaura  360.5843   98.0372      TRUE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 PE_111151 Puente Magdalena Cuenca Chillón 1263.8044  217.0139      TRUE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   downstream_gauge_id upstream_gauge_id nested_group_id nested_group_size</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1         PE_4724966C              NONE     PE_4724966C                 2</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2           PE_212500       PE_47E9F488       PE_212500                 4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                             geom</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 POLYGON ((-76.73042 -10.833...</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 POLYGON ((-76.82125 -11.649...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> First 10 features:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>          gauge_id       name                             name_cat       area</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1       PE_212500  Agua Azul                       Cuenca Chillón  1962.2939</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     PE_47E0D438     Alamor                         Cuenca Chira  1187.5657</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  PE_30455012121 Amaru Mayu Intercuenca Medio Bajo Madre de Dios 90693.0568</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4       PE_117059   Ancoaque                         Cuenca Mauri   358.4666</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5       PE_212700  Antapucro                         Cuenca Lurín   950.3986</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     PE_47A00F5E  Antioquia                         Cuenca Lurín   804.6763</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7     PE_47A03AC4    Autisha                         Cuenca Rímac   791.6978</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8     PE_472501F4     Balsas          Intercuenca Alto Marañón IV 28757.5581</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9       PE_240111 Bellavista                          Cuenca Napo 99944.7964</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10      PE_221804      Biavo                         Cuenca Biabo  5972.3871</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     perimeter is_nested downstream_gauge_id upstream_gauge_id nested_group_id</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1   283.75668      TRUE                NONE         PE_111151       PE_212500</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   230.04153      TRUE         PE_47E09732              NONE     PE_47E0B1DE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  1958.79641      TRUE                NONE        PE_1113355  PE_30455012121</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    98.68844      TRUE           PE_117060              NONE       PE_117060</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5   163.70873      TRUE                NONE       PE_47A00F5E       PE_212700</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   148.86928      TRUE           PE_212700              NONE       PE_212700</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7   148.80524      TRUE         PE_472E24B0              NONE       PE_202906</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8  1584.52051      TRUE         PE_472B3006         PE_220201      PE_2401081</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9  2561.79191      TRUE          PE_2401081        PE_1113346      PE_2401081</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10  504.80493      TRUE           PE_230715              NONE      PE_2401081</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    nested_group_size                           geom</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1                  4 MULTIPOLYGON (((-76.97292 -...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                  6 MULTIPOLYGON (((-80.38875 -...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                  2 MULTIPOLYGON (((-69.23042 -...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4                  2 MULTIPOLYGON (((-69.92042 -...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5                  2 MULTIPOLYGON (((-76.60042 -...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6                  2 MULTIPOLYGON (((-76.54542 -...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7                  4 MULTIPOLYGON (((-76.62292 -...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8                 54 MULTIPOLYGON (((-78.35042 -...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                 54 MULTIPOLYGON (((-73.14875 -...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10                54 MULTIPOLYGON (((-76.52125 -...</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Load specific gauging stations</span></span></span>
 <span class="r-in"><span><span class="va">gauges_sub</span> <span class="op">&lt;-</span> <span class="fu">load_pe_geospatial</span><span class="op">(</span>type <span class="op">=</span> <span class="st">"gauges"</span>, gauge_ids <span class="op">=</span> <span class="st">"PE_110139"</span><span class="op">)</span></span></span>
@@ -105,7 +130,7 @@ station attributes.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Simple feature collection with 1 feature and 13 fields</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Geometry type: POINT</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Dimension:     XY</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Bounding box:  xmin: -76.858 ymin: -11.696 xmax: -76.736 ymax: -10.922</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Bounding box:  xmin: -81.021 ymin: -17.974 xmax: -69.125 ymax: -0.917</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Geodetic CRS:  WGS 84</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    gauge_id  name latitude longitude   COMID      name_cat     area perimeter</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 PE_110139 Picoy  -10.922   -76.736 9068753 Cuenca Huaura 360.5843   98.0372</span>

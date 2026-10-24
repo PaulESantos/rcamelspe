@@ -92,15 +92,34 @@ geographic coordinates, elevation, and hydrologic regions.</p></li>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Load stations metadata</span></span></span>
 <span class="r-in"><span><span class="va">stations</span> <span class="op">&lt;-</span> <span class="fu">load_pe_metadata</span><span class="op">(</span>type <span class="op">=</span> <span class="st">"stations"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">stations</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    gauge_id       gauge_name gauge_region gauge_lat gauge_lon gauge_elev</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 PE_110139            Picoy      Pacific   -10.922   -76.736       3037</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 PE_111151 Puente Magdalena      Pacific   -11.696   -76.858        872</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   gauge_record_start gauge_record_end gauge_perc_obs       name_cat is_nested</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1         2021-09-01       2025-12-31           9.63  Cuenca Huaura      TRUE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2         1981-01-01       2025-12-31          56.52 Cuenca Chillón      TRUE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   nested_group_id nested_group_size downstream_gauge_id upstream_gauge_id</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     PE_4724966C                 2         PE_4724966C              NONE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2       PE_212500                 4           PE_212500       PE_47E9F488</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      gauge_id             gauge_name gauge_region gauge_lat gauge_lon</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 PE_472A9204                 Chilca     Atlantic   -13.223   -72.343</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2   PE_210003             Huancasaya     Titicaca   -15.142   -69.213</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3   PE_204617               Huatiapa      Pacific   -16.009   -72.483</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 PE_472935F2      Intihuatana Km105     Atlantic   -13.185   -72.524</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5   PE_210406 Puente Isla Cabanillas     Titicaca   -15.473   -70.222</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6   PE_270503       Puente Zapatilla     Titicaca   -16.140   -69.585</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   gauge_elev gauge_record_start gauge_record_end gauge_perc_obs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1       2770         2017-09-01       2022-09-05          11.07</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2       4327         2022-03-01       2025-12-31           7.36</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3        684         1998-01-10       2025-12-31          48.38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4       2166         2012-09-01       2025-12-31          27.23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5       3837         1994-07-16       2025-12-31          37.77</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6       3836         1985-06-01       2025-12-31          44.13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           name_cat is_nested nested_group_id nested_group_size</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  Cuenca Urubamba      TRUE      PE_2401081                54</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2    Cuenca Suches     FALSE       PE_210003                 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3    Cuenca Camaná     FALSE       PE_204617                 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  Cuenca Urubamba      TRUE      PE_2401081                54</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     Cuenca Coata      TRUE       PE_210407                 4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 Intercuenca 0157     FALSE       PE_270503                 1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   downstream_gauge_id upstream_gauge_id</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1         PE_472935F2       PE_472A6280</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                NONE              NONE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                NONE              NONE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4       PE_4994910001       PE_472A9204</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5           PE_210407         PE_270300</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6                NONE              NONE</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Load data dictionary</span></span></span>
 <span class="r-in"><span><span class="va">data_dict</span> <span class="op">&lt;-</span> <span class="fu">load_pe_metadata</span><span class="op">(</span>type <span class="op">=</span> <span class="st">"dictionary"</span><span class="op">)</span></span></span>

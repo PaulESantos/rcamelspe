@@ -55,10 +55,10 @@ A `data.frame` containing CAMELS-PE time series data.
 ts <- read_timeseries(gauge_id = "PE_110139", vars = c("date", "prec", "flow_obs"))
 head(ts)
 #>         date  gauge_id  prec flow_obs
-#> 1 2000-01-01 PE_110139 5.758       NA
-#> 2 2000-01-02 PE_110139 3.417       NA
-#> 3 2000-01-03 PE_110139 5.581       NA
-#> 4 2000-01-04 PE_110139 5.377       NA
-#> 5 2000-01-05 PE_110139 3.782       NA
-#> 6 2000-01-06 PE_110139 7.771       NA
+#> 1 1981-01-01 PE_110139 0.265       NA
+#> 2 1981-01-02 PE_110139 1.278       NA
+#> 3 1981-01-03 PE_110139 3.587       NA
+#> 4 1981-01-04 PE_110139 9.783       NA
+#> 5 1981-01-05 PE_110139 2.322       NA
+#> 6 1981-01-06 PE_110139 0.989       NA
 ```

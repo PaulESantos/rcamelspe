@@ -8,7 +8,7 @@ Downloads the CAMELS-PE dataset zip file from the Zenodo repository
 
 ``` r
 download_pe_data(
-  dest_dir = tools::R_user_dir("rcamelspe", which = "data"),
+  dest_dir,
   unzip = TRUE,
   overwrite = FALSE,
   quiet = FALSE,
@@ -22,8 +22,7 @@ download_pe_data(
 - dest_dir:
 
   Character string. Destination directory where the dataset should be
-  saved. Defaults to the persistent user data directory
-  (`tools::R_user_dir("rcamelspe", "data")`).
+  saved.
 
 - unzip:
 
@@ -56,11 +55,11 @@ existing extraction.
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# Download and unzip to persistent user data folder
-download_pe_data()
-
-# Download to a custom folder
+# \donttest{
+# Download to a temporary folder
 download_pe_data(dest_dir = tempdir())
-} # }
+#> Zip file already exists. Use `overwrite = TRUE` to download again.
+#> Unzipping dataset to /tmp/RtmplFsldc...
+#> [1] "/tmp/RtmplFsldc/CAMELS-PE"
+# }
 ```

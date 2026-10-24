@@ -40,6 +40,8 @@ if (requireNamespace("rcamelspe", quietly = TRUE)) {
 library(ggplot2)
 library(sf)
 
+old_camels_path <- getOption("rcamelspe.path")
+
 # Configurar la ruta al dataset CAMELS-PE si está disponible localmente
 # Buscamos rutas relativas comunes en el espacio de trabajo
 path <- "raw-data/CAMELS-PE"
@@ -50,6 +52,11 @@ if (dir.exists(path) && exists("set_camels_pe_path", mode = "function")) {
 } else if (dir.exists("../../raw-data/CAMELS-PE") && exists("set_camels_pe_path", mode = "function")) {
   set_camels_pe_path("../../raw-data/CAMELS-PE")
 }
+
+# Verificar si el dataset está disponible antes de ejecutar
+has_data <- exists("get_camels_pe_path", mode = "function") &&
+  !is.null(get_camels_pe_path()) &&
+  dir.exists(get_camels_pe_path())
 ```
 
 ------------------------------------------------------------------------

@@ -66,8 +66,8 @@ from Zenodo (DOI: 10.5281/zenodo.21195425):
 
 library(rcamelspe)
 
-# Download and extract the full dataset to user data directory
-download_pe_data(version = "1.0.1")
+# Download and extract the full dataset to a destination directory
+download_pe_data(dest_dir = "path/to/CAMELS-PE", version = "1.0.1")
 ```
 
 ------------------------------------------------------------------------
