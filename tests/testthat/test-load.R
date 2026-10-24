@@ -124,6 +124,8 @@ test_that("bundled sample dataset works out-of-the-box", {
 test_that("load_pe_metadata works on full dataset if present", {
   path <- find_test_data_path()
   skip_if(is.null(path), "CAMELS-PE raw data directory not found")
+  old_path <- getOption("rcamelspe.path")
+  on.exit(options(rcamelspe.path = old_path), add = TRUE)
   set_camels_pe_path(path)
 
   # Load stations
@@ -153,6 +155,8 @@ test_that("load_pe_metadata works on full dataset if present", {
 test_that("load_pe_attributes works on full dataset if present", {
   path <- find_test_data_path()
   skip_if(is.null(path), "CAMELS-PE raw data directory not found")
+  old_path <- getOption("rcamelspe.path")
+  on.exit(options(rcamelspe.path = old_path), add = TRUE)
   set_camels_pe_path(path)
 
   # Load specific attribute
@@ -193,6 +197,8 @@ test_that("load_pe_attributes works on full dataset if present", {
 test_that("load_pe_timeseries works on full dataset if present", {
   path <- find_test_data_path()
   skip_if(is.null(path), "CAMELS-PE raw data directory not found")
+  old_path <- getOption("rcamelspe.path")
+  on.exit(options(rcamelspe.path = old_path), add = TRUE)
   set_camels_pe_path(path)
 
   # 1. Load specific stations (reads from by_catchment)

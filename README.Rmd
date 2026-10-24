@@ -59,8 +59,8 @@ When you are ready to work with the complete 136-catchment dataset (approx. 120 
 ```r
 library(rcamelspe)
 
-# Download and extract the full dataset to user data directory
-download_pe_data(version = "1.0.1")
+# Download and extract the full dataset to a destination directory
+download_pe_data(dest_dir = "path/to/CAMELS-PE", version = "1.0.1")
 ```
 
 ---

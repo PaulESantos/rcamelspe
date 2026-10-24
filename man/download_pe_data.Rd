@@ -5,7 +5,7 @@
 \title{Download the CAMELS-PE dataset from Zenodo}
 \usage{
 download_pe_data(
-  dest_dir = tools::R_user_dir("rcamelspe", which = "data"),
+  dest_dir,
   unzip = TRUE,
   overwrite = FALSE,
   quiet = FALSE,
@@ -15,8 +15,7 @@ download_pe_data(
 }
 \arguments{
 \item{dest_dir}{Character string. Destination directory where the dataset should be
-saved. Defaults to the persistent user data directory
-(\code{tools::R_user_dir("rcamelspe", "data")}).}
+saved.}
 
 \item{unzip}{Logical. Should the downloaded file be unzipped? Default is \code{TRUE}.}
 
@@ -39,11 +38,8 @@ Downloads the CAMELS-PE dataset zip file from the Zenodo repository
 (\doi{10.5281/zenodo.21195425}) and extracts it in the destination folder.
 }
 \examples{
-\dontrun{
-# Download and unzip to persistent user data folder
-download_pe_data()
-
-# Download to a custom folder
+\donttest{
+# Download to a temporary folder
 download_pe_data(dest_dir = tempdir())
 }
 }

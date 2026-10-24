@@ -9,9 +9,13 @@ stopifnot(repetitions >= 5L)
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 pkgload::load_all(upstream, quiet = TRUE)
 pkgload::load_all('.', quiet = TRUE)
-options(readr.num_threads = 2L)
-options(readr.read_lazy = FALSE)
+old_opts <- options(readr.num_threads = 2L, readr.read_lazy = FALSE)
+old_cpu <- if (requireNamespace("arrow", quietly = TRUE)) arrow::cpu_count() else NULL
 arrow::set_cpu_count(2L)
+on.exit({
+  options(old_opts)
+  if (!is.null(old_cpu)) arrow::set_cpu_count(old_cpu)
+}, add = TRUE)
 set.seed(20260905)
 stations <- rcamelspe::read_metadata(path = path)
 ids <- sort(stations$gauge_id)
@@ -141,3 +145,6 @@ capture.output({
   cat('Logical CPUs: ', parallel::detectCores(), '\n')
   print(sessionInfo())
 }, file = file.path(out, 'session.txt'))
+
+options(old_opts)
+if (!is.null(old_cpu)) arrow::set_cpu_count(old_cpu)

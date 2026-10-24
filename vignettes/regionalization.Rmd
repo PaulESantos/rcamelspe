@@ -44,6 +44,8 @@ if (requireNamespace("rcamelspe", quietly = TRUE)) {
 library(ggplot2)
 library(sf)
 
+old_camels_path <- getOption("rcamelspe.path")
+
 # Configurar la ruta al dataset CAMELS-PE si está disponible localmente
 # Buscamos rutas relativas comunes en el espacio de trabajo
 path <- "raw-data/CAMELS-PE"
@@ -54,6 +56,11 @@ if (dir.exists(path) && exists("set_camels_pe_path", mode = "function")) {
 } else if (dir.exists("../../raw-data/CAMELS-PE") && exists("set_camels_pe_path", mode = "function")) {
   set_camels_pe_path("../../raw-data/CAMELS-PE")
 }
+
+# Verificar si el dataset está disponible antes de ejecutar
+has_data <- exists("get_camels_pe_path", mode = "function") &&
+  !is.null(get_camels_pe_path()) &&
+  dir.exists(get_camels_pe_path())
 ```
 
 ---
@@ -191,3 +198,7 @@ if (has_data) {
 * **Región 1**: Cuencas con menor precipitación media y alta aridez (típicamente asociadas a la vertiente árida del Pacífico).
 * **Región 2**: Cuencas de gran altitud y pendientes pronunciadas (zonas andinas de cabecera de cuenca).
 * **Región 3**: Cuencas con altas precipitaciones y menor aridez (regiones húmedas de la vertiente del Atlántico/Amazonía).
+
+```{r cleanup, include=FALSE}
+options(rcamelspe.path = old_camels_path)
+```

@@ -51,4 +51,5 @@ test_that("archive-only cached downloads preserve the configured path", {
   expect_equal(download_pe_data(dest, unzip = FALSE, quiet = TRUE), archive)
   expect_identical(getOption("rcamelspe.path"), "unchanged")
   expect_error(download_pe_data(dest, version = "unknown"), "Unsupported")
+  expect_error(download_pe_data(), "Please provide a valid destination directory")
 })

@@ -4,8 +4,7 @@
 #' (\doi{10.5281/zenodo.21195425}) and extracts it in the destination folder.
 #'
 #' @param dest_dir Character string. Destination directory where the dataset should be
-#'   saved. Defaults to the persistent user data directory
-#'   (`tools::R_user_dir("rcamelspe", "data")`).
+#'   saved.
 #' @param unzip Logical. Should the downloaded file be unzipped? Default is `TRUE`.
 #' @param overwrite Logical. If destination files already exist, should they be overwritten?
 #'   Default is `FALSE`.
@@ -19,14 +18,11 @@
 #' @export
 #'
 #' @examples
-#' \dontrun{
-#' # Download and unzip to persistent user data folder
-#' download_pe_data()
-#'
-#' # Download to a custom folder
+#' \donttest{
+#' # Download to a temporary folder
 #' download_pe_data(dest_dir = tempdir())
 #' }
-download_pe_data <- function(dest_dir = tools::R_user_dir("rcamelspe", which = "data"),
+download_pe_data <- function(dest_dir,
                              unzip = TRUE,
                              overwrite = FALSE,
                              quiet = FALSE,
@@ -37,9 +33,9 @@ download_pe_data <- function(dest_dir = tools::R_user_dir("rcamelspe", which = "
       !version %in% names(records)) {
     cli::cli_abort("Unsupported CAMELS-PE version. Available versions: 1.0, 1.0.1.")
   }
-  if (!is.character(dest_dir) || length(dest_dir) != 1L ||
+  if (missing(dest_dir) || !is.character(dest_dir) || length(dest_dir) != 1L ||
       is.na(dest_dir) || !nzchar(dest_dir)) {
-    cli::cli_abort("Please provide a valid destination directory.")
+    cli::cli_abort("Please provide a valid destination directory through {.arg dest_dir}.")
   }
   archive <- paste0("CAMELS-PE_v", version, ".zip")
   url <- paste0("https://zenodo.org/api/records/", records[[version]],
@@ -121,7 +117,7 @@ download_pe_data <- function(dest_dir = tools::R_user_dir("rcamelspe", which = "
 #' @export
 #'
 #' @examples
-#' \dontrun{
+#' \donttest{
 #' download_camels_pe(path = tempdir(), unzip = FALSE)
 #' }
 download_camels_pe <- function(path,

@@ -9,8 +9,11 @@
 #' @export
 #'
 #' @examples
+#' old_path <- getOption("rcamelspe.path")
 #' sample_path <- system.file("extdata", "sample_camels_pe", package = "rcamelspe")
 #' set_camels_pe_path(sample_path)
+#' # Reset options
+#' options(rcamelspe.path = old_path)
 set_camels_pe_path <- function(path) {
   if (!is.null(path)) {
     path <- normalizePath(path, mustWork = FALSE)

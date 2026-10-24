@@ -30,7 +30,7 @@ Character string indicating the path to the downloaded archive or directory.
 Compatibility alias matching \code{RCamelsPE::download_camels_pe()}.
 }
 \examples{
-\dontrun{
+\donttest{
 download_camels_pe(path = tempdir(), unzip = FALSE)
 }
 }

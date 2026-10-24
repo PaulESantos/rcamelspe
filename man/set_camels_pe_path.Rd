@@ -20,6 +20,9 @@ Sets the path to the directory containing the CAMELS-PE dataset.
 The path is stored in the package session options.
 }
 \examples{
+old_path <- getOption("rcamelspe.path")
 sample_path <- system.file("extdata", "sample_camels_pe", package = "rcamelspe")
 set_camels_pe_path(sample_path)
+# Reset options
+options(rcamelspe.path = old_path)
 }
