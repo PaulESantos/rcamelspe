@@ -59,7 +59,7 @@ existing extraction.
 # Download to a temporary folder
 download_pe_data(dest_dir = tempdir())
 #> Zip file already exists. Use `overwrite = TRUE` to download again.
-#> Unzipping dataset to /tmp/RtmplFsldc...
-#> [1] "/tmp/RtmplFsldc/CAMELS-PE"
+#> Unzipping dataset to /tmp/Rtmp0nZzoc...
+#> [1] "/tmp/Rtmp0nZzoc/CAMELS-PE"
 # }
 ```

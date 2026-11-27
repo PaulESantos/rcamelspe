@@ -89,9 +89,13 @@ dictionary:
 # Gauging stations
 stations <- load_pe_metadata(type = "stations")
 head(stations[, c("gauge_id", "gauge_name", "gauge_region", "gauge_elev")])
-#>    gauge_id       gauge_name gauge_region gauge_elev
-#> 1 PE_110139            Picoy      Pacific       3037
-#> 2 PE_111151 Puente Magdalena      Pacific        872
+#>      gauge_id             gauge_name gauge_region gauge_elev
+#> 1 PE_472A9204                 Chilca     Atlantic       2770
+#> 2   PE_210003             Huancasaya     Titicaca       4327
+#> 3   PE_204617               Huatiapa      Pacific        684
+#> 4 PE_472935F2      Intihuatana Km105     Atlantic       2166
+#> 5   PE_210406 Puente Isla Cabanillas     Titicaca       3837
+#> 6   PE_270503       Puente Zapatilla     Titicaca       3836
 
 # Data dictionary
 dict <- read_dictionary(category = "climatic")
@@ -117,9 +121,13 @@ hydrological signatures, or human intervention attributes:
 # Load merged topographic and landcover attributes
 attrs <- load_pe_attributes(c("topographic", "landcover"))
 head(attrs[, c("gauge_id", "area", "elev_mean", "forest_perc")])
-#>    gauge_id     area elev_mean forest_perc
-#> 1 PE_110139  360.584  4534.981       1.827
-#> 2 PE_111151 1263.804  3542.298       3.511
+#>      gauge_id      area elev_mean forest_perc
+#> 1 PE_472A9204  9187.868  4210.225       1.389
+#> 2   PE_210003  2008.790  4659.078       0.050
+#> 3   PE_204617 13224.802  4213.036       1.373
+#> 4 PE_472935F2  9576.154  4196.945       1.876
+#> 5   PE_210406  2867.025  4467.149       0.000
+#> 6   PE_270503   390.800  3990.867       0.000
 ```
 
 ------------------------------------------------------------------------
@@ -251,4 +259,3 @@ When using CAMELS-PE, cite both:
   Meteorology for Large-sample Studies in Peru (Version 1.0.1) \[Data
   set\]. Zenodo.
   [doi:10.5281/zenodo.21195425](https://doi.org/10.5281/zenodo.21195425).
-  “# rcamelspe”

@@ -2,6 +2,8 @@
 
 ## rcamelspe 0.1.0
 
+CRAN release: 2026-11-07
+
 - Initial release of `rcamelspe`.
 - High-performance data reading engine:
   - Uses
