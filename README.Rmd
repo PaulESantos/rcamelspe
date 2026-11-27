@@ -16,10 +16,12 @@ knitr::opts_chunk$set(
 # rcamelspe
 
 <!-- badges: start -->
-[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-blue.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 <!-- [![CRAN status](https://www.r-pkg.org/badges/version/rcamelspe)](https://CRAN.R-project.org/package=rcamelspe) -->
 [![R-CMD-check](https://github.com/PaulESantos/rcamelspe/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/PaulESantos/rcamelspe/actions/workflows/R-CMD-check.yaml)
 [![Codecov test coverage](https://codecov.io/gh/PaulESantos/rcamelspe/graph/badge.svg)](https://app.codecov.io/gh/PaulESantos/rcamelspe)
+[![](http://cranlogs.r-pkg.org/badges/grand-total/rcamelspe?color=green)](https://cran.r-project.org/package=rcamelspe)
+[![](http://cranlogs.r-pkg.org/badges/last-week/rcamelspe?color=green)](https://cran.r-project.org/package=rcamelspe)
 <!-- badges: end -->
 
 The goal of `rcamelspe` is to provide an ultra-fast, computationally efficient, and user-friendly R interface to download, load, filter, and manage the **CAMELS-PE** (Catchment Attributes and Meteorology for Large-sample Studies - Peru) dataset. 
